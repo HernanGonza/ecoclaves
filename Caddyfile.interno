@@ -3,6 +3,11 @@
 	auto_https off
 	admin off
 	persist_config off
+	servers {
+		# Delante está el Caddy central (red proxy_frontend de Docker).
+		trusted_proxies static 172.16.0.0/12
+		trusted_proxies_strict
+	}
 }
 
 :80 {
@@ -11,5 +16,8 @@
 	@idiomas path */locales/*
 	header @idiomas Cache-Control "no-cache"
 
-	reverse_proxy vaultwarden:80
+	reverse_proxy vaultwarden:80 {
+		# Vaultwarden usa esta IP para sus límites de intentos y registros.
+		header_up X-Real-IP {client_ip}
+	}
 }

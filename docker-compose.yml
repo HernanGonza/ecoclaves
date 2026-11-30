@@ -1,3 +1,5 @@
+name: ecoclaves
+
 services:
   vaultwarden:
     image: vaultwarden/server:latest
@@ -6,11 +8,14 @@ services:
     env_file: .env
     volumes:
       - ./vw-data:/data
-      # Tema del Ministerio (ver branding/README.md). Se montan carpetas/archivos de solo lectura:
-      - ./branding/scss:/data/templates/scss:ro                  # CSS de usuario (user.vaultwarden.scss.hbs)
-      - ./branding/fonts:/web-vault/fonts/ministerio:ro          # tipografía Oak Sans
-      - ./branding/images:/web-vault/images/ministerio:ro        # flor del lapacho (logo)
-      - ./branding/locales/es/messages.json:/web-vault/locales/es/messages.json:ro   # textos en español ("gestor de claves")
+
+      # Tema del Ministerio
+      - ./branding/scss:/data/templates/scss:ro
+      - ./branding/fonts:/web-vault/fonts/ministerio:ro
+      - ./branding/images:/web-vault/images/ministerio:ro
+      - ./branding/locales/es/messages.json:/web-vault/locales/es/messages.json:ro
+
+      # Favicon institucional
       - ./branding/favicon/favicon.ico:/web-vault/favicon.ico:ro
       - ./branding/favicon/favicon-16x16.png:/web-vault/images/favicon-16x16.png:ro
       - ./branding/favicon/favicon-32x32.png:/web-vault/images/favicon-32x32.png:ro
@@ -18,6 +23,8 @@ services:
       - ./branding/favicon/android-chrome-192x192.png:/web-vault/images/android-chrome-192x192.png:ro
       - ./branding/favicon/android-chrome-512x512.png:/web-vault/images/android-chrome-512x512.png:ro
       - ./branding/favicon/safari-pinned-tab.svg:/web-vault/images/safari-pinned-tab.svg:ro
+    networks:
+      - backend
 
   caddy:
     image: caddy:2-alpine
@@ -25,10 +32,22 @@ services:
     restart: unless-stopped
     depends_on:
       - vaultwarden
-    ports:
-      # Solo localhost: el proxy interno (despliegue/proxy) lo alcanza por 8083.
-      - "127.0.0.1:8083:80"
     volumes:
       - ./Caddyfile.interno:/etc/caddy/Caddyfile:ro
       - ./caddy-data:/data
       - ./caddy-config:/config
+    networks:
+      backend: {}
+      proxy_frontend:
+        aliases:
+          - ecoclaves
+
+networks:
+  backend:
+    name: ecoclaves_backend
+    # Sin "internal": Vaultwarden necesita salir (correo, iconos y, a futuro, ingreso único).
+    # No publica puertos y solo la alcanza su Caddy.
+
+  proxy_frontend:
+    external: true
+    name: proxy_frontend
