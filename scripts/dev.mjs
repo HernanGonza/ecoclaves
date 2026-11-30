@@ -15,7 +15,7 @@ const WEB = join(DEV, 'web-vault');
 const DATOS = join(DEV, 'data');
 const PUERTO = process.env.PUERTO ?? '5180';
 const REPO = 'vaultwarden/server';
-const ETIQUETA = process.env.ECOCLAVES_ETIQUETA ?? 'latest-alpine';
+const ETIQUETA = process.env.ECOCLAVES_ETIQUETA ?? '1.37.5-alpine'; // la misma versión que el Dockerfile
 
 if (process.platform !== 'linux' || process.arch !== 'x64') {
   console.error('npm run dev de ECOclaves necesita Linux x86_64.');

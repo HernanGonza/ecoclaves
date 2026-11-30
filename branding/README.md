@@ -54,6 +54,6 @@ ignore el archivo y muestre el tema original (avisa en `docker logs ecoclaves-ap
 
 ## Panel de administración (/admin)
 
-`admin/base.hbs` es una copia de la plantilla de Vaultwarden 1.37.5 con la marca (cabecera, colores y pie). Al
-actualizar la imagen de Vaultwarden, abrir `/admin` y comprobar que cargue; si falla, comparar con la plantilla de
+`admin/base.hbs` es una copia de la plantilla de Vaultwarden 1.37.5 con la marca (cabecera, colores y pie). La versión
+está fijada en `Dockerfile` y en `scripts/dev.mjs`. Al cambiarla, abrir `/admin` y comprobar que cargue; si falla, comparar con la plantilla de
 esa versión o quitar el montaje `./branding/admin` de `docker-compose.yml`.
