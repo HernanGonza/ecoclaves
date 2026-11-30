@@ -207,7 +207,7 @@ bit-card,
 .tw-rounded-xl { border-radius: 1.25rem; }
 
 /* ───────── Pantalla de carga (Ctrl+Shift+R) y fondo decorativo ───────── */
-/* Logo de Vaultwarden de la pantalla de carga: se saca (queda solo el spinner) */
+/* Logo de Vaultwarden de la pantalla de carga: se saca (queda solo la flor) */
 img.new-logo-themed { display: none !important; }
 /* Dibujo decorativo de fondo (carga y login) */
 div[class*="tw-opacity-[.11]"][class*="[&_svg]"] { display: none !important; }
@@ -465,3 +465,21 @@ bit-form-field .ng-select-container { background: transparent !important; }
 @media (max-height: 627px) { bit-landing-layout > div:first-child > * { zoom: 0.9; } }
 @media (max-height: 567px) { bit-landing-layout > div:first-child > * { zoom: 0.8; } }
 @media (max-height: 507px) { bit-landing-layout > div:first-child > * { zoom: 0.7; } }
+
+/* ───────── Carga: la flor que respira, igual en todos los sistemas Eco (en lugar del círculo) ───────── */
+@keyframes eco-respirar { 0%, 100% { transform: scale(1) rotate(-3deg); } 50% { transform: scale(1.05) rotate(3deg); } }
+i.bwi-spinner.bwi-2x,
+i.bwi-spinner.bwi-3x {
+  display: inline-block;
+  flex: none;
+  width: 3.5rem;
+  height: 3.5rem;
+  font-size: 0 !important;
+  background: url("../images/ministerio/flor-lapacho.svg") center / contain no-repeat;
+  animation: eco-respirar 5s ease-in-out infinite !important;
+}
+i.bwi-spinner.bwi-2x::before,
+i.bwi-spinner.bwi-3x::before { content: none !important; }
+.spinner-container { display: flex; flex-direction: column; align-items: center; height: auto !important; min-height: 15rem; justify-content: center !important; gap: 0.75rem; }
+.spinner-container::after { content: "Cargando…"; font-size: 0.875rem; opacity: 0.75; }
+@media (prefers-reduced-motion: reduce) { i.bwi-spinner.bwi-2x, i.bwi-spinner.bwi-3x { animation: none !important; } }

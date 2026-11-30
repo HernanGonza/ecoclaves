@@ -12,5 +12,6 @@
   "nudges": 2,
   "inputCostMicros": 2714072,
   "inputTokensBilled": 10487334,
-  "lastBillingUuid": "74ef47b6-5c78-420b-a0a1-a95597996213"
+  "lastBillingUuid": "74ef47b6-5c78-420b-a0a1-a95597996213",
+  "summarized": true
 }
