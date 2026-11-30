@@ -1,6 +1,6 @@
 # Datos y secretos: NUNCA al repo
 .env
-vw-data/
+vw-data*/
 caddy-data/
 caddy-config/
 *.bak

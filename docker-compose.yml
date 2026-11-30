@@ -39,6 +39,8 @@ services:
     restart: unless-stopped
     depends_on:
       - vaultwarden
+    environment:
+      ADMIN_REDES: ${ADMIN_REDES:-10.0.0.0/8 192.168.0.0/16}
     volumes:
       - ./Caddyfile.interno:/etc/caddy/Caddyfile:ro
       - ./caddy-data:/data

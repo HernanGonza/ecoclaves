@@ -16,6 +16,14 @@
 	@idiomas path */locales/*
 	header @idiomas Cache-Control "no-cache"
 
+	# El panel de administración solo desde la red interna (ADMIN_REDES). Depende de que HAProxy informe
+	# la IP real del cliente (option forwardfor): comprobarlo desde fuera.
+	@admin_externo {
+		path /admin /admin/*
+		not client_ip {$ADMIN_REDES:10.0.0.0/8 192.168.0.0/16}
+	}
+	respond @admin_externo 404
+
 	reverse_proxy vaultwarden:80 {
 		# Vaultwarden usa esta IP para sus límites de intentos y registros.
 		header_up X-Real-IP {client_ip}

@@ -1,6 +1,11 @@
 # vaultwarden-ministerio/.env en la VM de producción (chmod 600; no commitear).
 DOMAIN=https://ecoclaves.ecologia.misiones.gob.ar
 SIGNUPS_ALLOWED=false
+# Sin correo configurado, quien conozca un correo invitado puede registrarse. Dejar en false;
+# para sumar a alguien, habilitar e invitar solo cuando vaya a registrarse en el momento.
+INVITATIONS_ALLOWED=false
+# Redes desde las que se puede abrir /admin (separadas por espacios).
+ADMIN_REDES="10.0.0.0/8 192.168.0.0/16"
 # Nombre que figura en los correos de invitación.
 INVITATION_ORG_NAME=ECOclaves
 # Hash Argon2 (nunca en texto plano): docker compose exec -it vaultwarden /vaultwarden hash
