@@ -1,0 +1,2 @@
+# El Dockerfile no copia archivos: no se envía nada (ni datos ni .env) al construir.
+*

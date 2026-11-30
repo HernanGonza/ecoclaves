@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+{{!-- Copia de src/static/templates/admin/base.hbs de Vaultwarden 1.37.5 con la marca ECOclaves. Al actualizar
+      Vaultwarden, revisar que el panel siga funcionando (ver branding/README.md). --}}
+<html lang="es" data-bs-theme="auto">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <link rel="icon" type="image/png" href="{{urlpath}}/images/favicon-32x32.png">
+    <title>ECOclaves · Administración</title>
+    <link rel="stylesheet" href="{{urlpath}}/vw_static/bootstrap.css" />
+    <link rel="stylesheet" href="{{urlpath}}/vw_static/admin.css" />
+    <script src="{{urlpath}}/vw_static/admin.js"></script>
+    <style>
+        @font-face { font-family: "Oak Sans"; src: url("{{urlpath}}/fonts/ministerio/OakSans-Variable.ttf") format("truetype"); font-weight: 100 900; }
+        :root, [data-bs-theme="light"] { --eco-fondo: #f5f3ef; --eco-superficie: #ffffff; --eco-texto: #1c2a22; --eco-borde: #dedad0; --eco-verde: #3e6c51; --eco-sobre-verde: #ffffff; }
+        [data-bs-theme="dark"] { --eco-fondo: #0d1611; --eco-superficie: #141f18; --eco-texto: #e9efe9; --eco-borde: #243329; --eco-verde: #86b99a; --eco-sobre-verde: #0d1611; }
+        body { display: flex; flex-direction: column; min-height: 100vh; font-family: "Oak Sans", system-ui, sans-serif; background: var(--eco-fondo) !important; color: var(--eco-texto); --bs-body-bg: var(--eco-fondo); --bs-body-color: var(--eco-texto); --bs-link-color-rgb: 62, 108, 81; }
+        [data-bs-theme="dark"] body { --bs-link-color-rgb: 134, 185, 154; }
+        body > main { flex: 1; width: 100%; }
+        body > nav.navbar { background: var(--eco-fondo) !important; border-bottom: 1px solid var(--eco-borde); box-shadow: none !important; }
+        nav.navbar .nav-link, nav.navbar .navbar-brand { color: var(--eco-texto) !important; }
+        nav.navbar .navbar-brand { display: flex; align-items: center; gap: .5rem; font-weight: 700; font-size: 1.5rem; }
+        nav.navbar .navbar-brand img { height: 2.25rem; width: 2.25rem; }
+        nav.navbar .navbar-brand b { color: var(--eco-verde); }
+        nav.navbar .navbar-brand b + span { margin-left: -.5rem; }
+        nav.navbar .navbar-toggler { filter: invert(.5); }
+        .btn { border-radius: 999px; font-weight: 600; }
+        .btn-primary { --bs-btn-bg: var(--eco-verde); --bs-btn-border-color: var(--eco-verde); --bs-btn-hover-bg: var(--eco-verde); --bs-btn-hover-border-color: var(--eco-verde); --bs-btn-active-bg: var(--eco-verde); --bs-btn-disabled-bg: var(--eco-verde); --bs-btn-color: var(--eco-sobre-verde); --bs-btn-hover-color: var(--eco-sobre-verde); --bs-btn-active-color: var(--eco-sobre-verde); }
+        .form-control, .form-select { border-radius: 999px; }
+        textarea.form-control { border-radius: 1.25rem; }
+        main .rounded, .modal-content, .accordion-item { border-radius: 1.25rem !important; }
+        main .bg-body, main div.rounded.bg-danger, main div.rounded.bg-secondary { background: var(--eco-superficie) !important; color: var(--eco-texto) !important; border: 1px solid var(--eco-borde); }
+        main div.rounded.bg-danger .text-white-50, main div.rounded.bg-secondary .text-white-50, main div.rounded.bg-danger h6, main div.rounded.bg-secondary h6, main div.rounded.bg-danger .text-white, main div.rounded.bg-secondary .text-white { color: var(--eco-texto) !important; }
+        .page-link { color: var(--eco-verde); } .active > .page-link { background: var(--eco-verde); border-color: var(--eco-verde); color: var(--eco-sobre-verde); }
+        .eco-pie { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 2rem; padding: 1.5rem; background: url("{{urlpath}}/images/ministerio/patron-flores.svg") right center / auto 100% no-repeat, #1f3329; color: #fff; font-size: .875rem; }
+        .eco-pie p { margin: 0; max-width: 40rem; }
+        .eco-pie img { box-sizing: content-box; width: 6.5rem; height: 1.35rem; padding: .45rem .9rem; background: #f5f3ef; border-radius: 999px; }
+    </style>
+</head>
+<body>
+    <svg xmlns="http://www.w3.org/2000/svg" class="d-none">
+        <symbol id="vw-icon-sun" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="5" fill="currentColor"/>
+            <g stroke="currentColor" stroke-linecap="round" stroke-width="1.5">
+                <path d="M12 2v3M12 19v3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M2 12h3M19 12h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12"/>
+            </g>
+        </symbol>
+        <symbol id="vw-icon-moon" viewBox="0 0 24 24">
+            <path fill="currentColor" stroke-width=".8" d="M18.4 17.8A9 8.6 0 0 1 13 2a10.5 10 0 1 0 9 14.4 9.4 9 0 0 1-3.6 1.4"/>
+        </symbol>
+        <symbol id="vw-icon-auto" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            <path fill="currentColor" d="M12 3a9 9 0 1 1 0 18Z"/>
+        </symbol>
+    </svg>
+    <nav class="navbar navbar-expand-md navbar-dark bg-dark mb-4 shadow fixed-top">
+        <div class="container-xxl">
+            <a class="navbar-brand" href="{{urlpath}}/admin"><img src="{{urlpath}}/images/ministerio/flor-lapacho.svg" alt=""><b>ECO</b><span>claves</span></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse"
+                aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarCollapse">
+                <ul class="navbar-nav me-auto">
+                    {{#if logged_in}}
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{urlpath}}/admin">Configuración</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{urlpath}}/admin/users/overview">Usuarios</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{urlpath}}/admin/organizations/overview">Organizaciones</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{urlpath}}/admin/diagnostics">Diagnóstico</a>
+                    </li>
+                    {{/if}}
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{urlpath}}/" target="_blank" rel="noreferrer">Gestor de claves</a>
+                    </li>
+                </ul>
+
+                <ul class="navbar-nav mx-3">
+                    <li class="nav-item dropdown">
+                        <button
+                            class="btn btn-link nav-link py-0 px-0 px-md-2 dropdown-toggle d-flex align-items-center"
+                            id="bd-theme" type="button" aria-expanded="false" data-bs-toggle="dropdown"
+                            data-bs-display="static" aria-label="Toggle theme (auto)">
+                            <span class="my-1 fs-4 theme-icon-active">
+                                <svg class="vw-theme-icon" focusable="false" aria-hidden="true">
+                                    <use data-theme-icon-use href="#vw-icon-auto"></use>
+                                </svg>
+                            </span>
+                            <span class="d-md-none ms-2" id="bd-theme-text">Toggle theme</span>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="bd-theme-text">
+                            <li>
+                                <button type="button" class="dropdown-item d-flex align-items-center"
+                                    data-bs-theme-value="light" aria-pressed="false">
+                                    <span class="me-2 fs-4 theme-icon">
+                                        <svg class="vw-theme-icon" focusable="false" aria-hidden="true">
+                                            <use data-theme-icon-use href="#vw-icon-sun"></use>
+                                        </svg>
+                                    </span>
+                                    Light
+                                </button>
+                            </li>
+                            <li>
+                                <button type="button" class="dropdown-item d-flex align-items-center"
+                                    data-bs-theme-value="dark" aria-pressed="false">
+                                    <span class="me-2 fs-4 theme-icon">
+                                        <svg class="vw-theme-icon" focusable="false" aria-hidden="true">
+                                            <use data-theme-icon-use href="#vw-icon-moon"></use>
+                                        </svg>
+                                    </span>
+                                    Dark
+                                </button>
+                            </li>
+                            <li>
+                                <button type="button" class="dropdown-item d-flex align-items-center active"
+                                    data-bs-theme-value="auto" aria-pressed="true">
+                                    <span class="me-2 fs-4 theme-icon">
+                                        <svg class="vw-theme-icon" focusable="false" aria-hidden="true">
+                                            <use data-theme-icon-use href="#vw-icon-auto"></use>
+                                        </svg>
+                                    </span>
+                                    Auto
+                                </button>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+
+                {{#if logged_in}}
+                <a class="btn btn-sm btn-secondary" href="{{urlpath}}/admin/logout">Cerrar sesión</a>
+                {{/if}}
+
+            </div>
+        </div>
+    </nav>
+
+    {{> (lookup this "page_content") }}
+
+    <footer class="eco-pie">
+        <p><strong>ECOclaves</strong> · Ministerio de Ecología y Recursos Naturales Renovables de Misiones</p>
+        <img src="{{urlpath}}/images/ministerio/misiones.svg" alt="Misiones, Gobierno de la Provincia">
+    </footer>
+
+    <!-- This script needs to be at the bottom, else it will fail! -->
+    <script src="{{urlpath}}/vw_static/bootstrap.bundle.js"></script>
+</body>
+</html>

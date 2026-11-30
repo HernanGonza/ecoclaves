@@ -19,6 +19,8 @@ import json, os, re, sys
 G = "gestor de claves"
 # Orden importa: lo más específico primero. Se cuida el género (la caja -> el gestor).
 REGLAS = [
+    # El título del ingreso, igual al de los otros sistemas Eco.
+    (r"^Identificarse$", "Ingresar"),
     (r"\bTodas las cajas fuertes\b", "Todos los gestores de claves"),
     (r"\bCajas fuertes\b", "Gestor de claves"),
     (r"\bcajas fuertes\b", "gestores de claves"),

@@ -76,11 +76,11 @@
   --color-brand-100: #dfeae3;
   --color-brand-200: #c3d8cb;
   --color-brand-300: #9cbfaa;
-  --color-brand-400: #6f9f84;
-  --color-brand-500: #528566;
-  --color-brand-600: #3e6c51;
-  --color-brand-700: #325742;
-  --color-brand-800: #284536;
+  --color-brand-400: #86b99a;
+  --color-brand-500: #5c9172;
+  --color-brand-600: #4a7d5f;
+  --color-brand-700: #3e6c51;
+  --color-brand-800: #325742;
   --color-brand-900: #1f3329;
   --color-brand-950: #0d1611;
 
@@ -100,8 +100,8 @@
   --color-gray-700-rgb: 46, 64, 53;
   --color-gray-800-rgb: 27, 42, 33;
   --color-gray-950-rgb: 13, 22, 17;
-  --color-brand-700-rgb: 50, 87, 66;
-  --color-brand-800-rgb: 40, 69, 54;
+  --color-brand-700-rgb: 62, 108, 81;
+  --color-brand-800-rgb: 50, 87, 66;
   --color-brand-950-rgb: 13, 22, 17;
 
   /* Acento (en el original turquesa): rosa del Lapacho */
@@ -213,60 +213,41 @@ img.new-logo-themed { display: none !important; }
 div[class*="tw-opacity-[.11]"][class*="[&_svg]"] { display: none !important; }
 
 /* ───────── Pantalla de login ───────── */
-/* Subir el formulario: menos aire arriba y hero más compacto */
-bit-landing-content > div { padding-top: 0.25rem !important; padding-bottom: 0.5rem !important; }
-bit-landing-content bit-base-card { margin-bottom: 0.75rem !important; }
-bit-landing-header header a { padding-top: 0.75rem !important; padding-bottom: 0.75rem !important; }
-bit-landing-hero > div { margin-bottom: 0.75rem !important; }
-bit-landing-hero h1 { margin-top: 0.25rem !important; margin-bottom: 0.25rem !important; }
-bit-landing-hero > div > div:first-child { height: auto !important; }
-
-/* Logo del encabezado y del menú: flor del lapacho + ECOLOGÍA / MISIONES (reemplaza el de Vaultwarden) */
+/* Logo del encabezado y del menú: flor del lapacho + ECOclaves, igual que en los demás sistemas Eco
+   (reemplaza el de Vaultwarden) */
 bit-landing-header header a,
 bit-nav-logo a:has(> bit-svg) {
-  display: grid !important;
-  grid-template-columns: auto auto;
+  display: flex !important;
   align-items: center;
-  justify-content: start;
-  column-gap: 0.7rem;
+  justify-content: flex-start;
+  gap: 0.6rem;
   width: auto !important;
 }
 bit-landing-header header a::before,
 bit-nav-logo a:has(> bit-svg)::before {
   content: "";
-  grid-row: 1;
+  flex: none;
   width: 2.5rem;
   height: 2.5rem;
   background: url("../images/ministerio/flor-lapacho.svg") center / contain no-repeat;
-  filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.18));
 }
 bit-landing-header header a bit-svg,
-bit-nav-logo a:has(> bit-svg) bit-svg { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; }
+bit-nav-logo a:has(> bit-svg) bit-svg { display: flex; align-items: baseline; width: auto !important; }
 bit-landing-header header a bit-svg svg,
 bit-nav-logo a:has(> bit-svg) bit-svg svg { display: none !important; }
 bit-landing-header header a bit-svg::before,
-bit-nav-logo a:has(> bit-svg) bit-svg::before {
-  content: "ECOLOGÍA";
-  font-size: 1.2rem;
-  font-weight: 500;
-  letter-spacing: 0.04em;
-  line-height: 1;
-  color: rgb(var(--color-primary-600));
-}
+bit-nav-logo a:has(> bit-svg) bit-svg::before,
 bit-landing-header header a bit-svg::after,
 bit-nav-logo a:has(> bit-svg) bit-svg::after {
-  content: "MISIONES";
-  margin-top: 0.22rem;
-  font-size: 0.62rem;
-  font-weight: 600;
-  letter-spacing: 0.32em;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
   line-height: 1;
-  color: rgb(var(--color-primary-600));
 }
-/* En el menú lateral el fondo es verde oscuro: texto claro */
-bit-nav-logo a:has(> bit-svg) bit-svg::before,
-bit-nav-logo a:has(> bit-svg) bit-svg::after { color: #fff; }
-
+bit-landing-header header a bit-svg::before,
+bit-nav-logo a:has(> bit-svg) bit-svg::before { content: "ECO"; color: rgb(var(--color-primary-600)); }
+bit-landing-header header a bit-svg::after,
+bit-nav-logo a:has(> bit-svg) bit-svg::after { content: "claves"; color: rgb(var(--color-text-main)); }
 /* Menú lateral colapsado: solo la flor, centrada en la misma columna que los íconos (sin texto ni scroll) */
 bit-nav-logo a[class*="!tw-h-[55px]"] {
   display: flex !important;
@@ -284,16 +265,203 @@ bit-nav-logo a[class*="!tw-h-[55px]"]::before {
   flex: none;
 }
 
-/* Ilustración del hero: la caja fuerte se cambia por la flor */
-bit-landing-hero bit-svg svg { display: none; }
-bit-landing-hero bit-svg::before {
-  content: "";
-  display: block;
-  width: 2.75rem;
-  height: 2.75rem;
-  background: url("../images/ministerio/flor-lapacho.svg") center / contain no-repeat;
-  filter: drop-shadow(0 6px 14px rgb(201 52 108 / 0.28));
-}
-
 /* Pie del login: se saca entero (textos de Vaultwarden/Bitwarden y selector de servidor) para que no haya scroll */
 bit-landing-footer { display: none !important; }
+
+/* ───────── Menú lateral y fondo: como en la Wiki (superficie clara u oscura según el tema) ───────── */
+:root,
+.theme_light {
+  --nav-fondo: #ffffff;
+  --nav-activo: #e6ebe0;
+  --nav-sobre: rgb(62 108 81 / 0.09);
+  --nav-texto: #1c2a22;
+  --nav-borde: #dedad0;
+  --pagina: #f5f3ef;
+}
+.theme_dark {
+  --nav-fondo: #141f18;
+  --nav-activo: #24382b;
+  --nav-sobre: rgb(134 185 154 / 0.12);
+  --nav-texto: #e9efe9;
+  --nav-borde: #243329;
+  --pagina: #0d1611;
+}
+:root,
+.theme_light,
+.theme_dark {
+  --color-nav-bg-primary: var(--pagina);
+  --color-nav-bg-secondary: var(--pagina);
+  --color-nav-bg-secondary-hover: var(--nav-sobre);
+  --color-bg-nav: var(--pagina);
+  --color-nav-bg-primary-strong: var(--nav-activo);
+  --color-nav-bg-primary-hover: var(--nav-sobre);
+  --color-nav-bg-primary-hover-strong: var(--nav-sobre);
+  --color-nav-bg-brand: var(--pagina);
+  --color-nav-bg-brand-soft: var(--nav-activo);
+  --color-nav-bg-brand-hover: var(--nav-sobre);
+  --color-nav-fg-primary: var(--nav-texto);
+  --color-nav-fg-body: var(--nav-texto);
+  --color-nav-fg-heading: var(--nav-texto);
+  --color-nav-border: var(--nav-borde);
+  --color-nav-border-primary: var(--nav-borde);
+  --color-nav-border-focus: var(--nav-texto);
+  --color-nav-border-primary-focus: var(--nav-texto);
+}
+bit-side-nav nav { border-inline-end: 1px solid var(--nav-borde); }
+bit-layout main { background-color: var(--pagina) !important; }
+
+/* ───────── Botón de claro/oscuro (branding/js/tema.js) ───────── */
+#eco-tema {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin-inline: 0.25rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+#eco-tema:hover { background: var(--nav-sobre); }
+#eco-tema:focus-visible { outline: 2px solid rgb(var(--color-primary-600)); outline-offset: 2px; }
+#eco-tema svg { width: 1.15rem; height: 1.15rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+bit-landing-header header #eco-tema { margin-inline: auto 1rem; }
+#eco-tema.eco-tema-suelto { position: fixed; top: 0.75rem; right: 0.75rem; z-index: 40; }
+
+/* Tarjetas y tablas sobre el fondo de página */
+bit-layout main app-onboarding bit-card,
+bit-layout main app-onboarding > div,
+bit-layout main bit-table,
+bit-layout main bit-table-scroll { display: block; background-color: var(--nav-fondo); border-radius: 1.25rem; }
+
+/* ───────── Pantalla de ingreso igual a la de los demás sistemas Eco ───────── */
+/* Columna del formulario: logo, título y campos centrados, sin tarjeta */
+bit-landing-layout > div:first-child { justify-content: flex-start; padding-block: max(1.5rem, calc(50dvh - 22rem)) 0.75rem; }
+bit-landing-layout > div:first-child > main { flex: 0 0 auto !important; }
+bit-landing-header,
+bit-landing-header header { display: block !important; background: transparent !important; }
+bit-landing-header header { width: calc(100% - 2.5rem) !important; max-width: 24rem; margin: 0 auto 2rem !important; padding: 0 !important; height: 3rem; }
+bit-landing-card button[bitbutton] { min-height: 3rem; font-size: 1rem; }
+bit-landing-card bit-form-field div:has(> div > div > input) { border-radius: 999px !important; }
+bit-landing-card input[bitInput] { padding-inline-start: 0.5rem !important; }
+bit-landing-card input[bitInput] { height: 2.75rem; font-size: 0.875rem; }
+bit-landing-header header a { margin: 0 !important; padding: 0 !important; }
+bit-landing-header header a { gap: 0.625rem !important; }
+bit-landing-header header a::before { width: 3rem !important; height: 3rem !important; }
+bit-landing-header header a bit-svg::before,
+bit-landing-header header a bit-svg::after { font-size: 1.875rem !important; }
+bit-landing-content > div { background: transparent !important; padding-block: 0 !important; }
+bit-landing-content > div > div:first-child { max-width: 24rem !important; }
+bit-landing-hero > div { text-align: start !important; margin-bottom: 1.25rem !important; }
+bit-landing-hero > div > div:first-child,
+bit-landing-hero bit-svg { display: none !important; }
+bit-landing-layout bit-landing-hero h1.tw-mb-2, bit-landing-hero h1 { margin: 0 !important; font-size: 1.875rem !important; line-height: 2.25rem !important; font-weight: 700 !important; letter-spacing: -0.025em; }
+bit-landing-layout:has([data-testid="login-email-input"]) bit-landing-hero h1::after { content: "Con tu cuenta del Ministerio."; display: block; margin-top: 0.25rem; font-size: 0.875rem; line-height: 1.25rem; font-weight: 400; letter-spacing: normal; opacity: 0.7; }
+bit-landing-card bit-base-card { border: 0 !important; background: transparent !important; box-shadow: none !important; padding: 0 !important; }
+bit-landing-header header #eco-tema { position: absolute; top: 0.75rem; right: 0.75rem; margin: 0; }
+
+/* Franja institucional (la crea branding/js/tema.js) */
+#eco-panel { display: none; }
+@media (min-width: 1024px) {
+  bit-landing-layout { display: block; padding-left: 52.4%; }
+  /* Sin barra visible en el ingreso: el ancho no cambia respecto de los demás sistemas. */
+  html:has(bit-landing-layout), body:has(bit-landing-layout), bit-landing-layout, bit-landing-layout * { scrollbar-width: none; }
+  #eco-panel {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: 52.4%;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 3rem;
+    color: #fff;
+    overflow: hidden;
+    background: linear-gradient(to top, rgb(31 51 41 / 0.85), rgb(31 51 41 / 0.2) 50%, rgb(31 51 41 / 0)),
+      url("../images/ministerio/patron-flores.svg") center / cover no-repeat, #3e6c51;
+  }
+  #eco-panel img { width: 7rem; height: 7rem; }
+  #eco-panel p { line-height: 1.25rem; margin: 0 0 0.75rem; color: #cad6a6; font-size: 0.875rem; font-weight: 600; letter-spacing: 0.28em; text-transform: uppercase; }
+  #eco-panel em { color: #f5a5bf; font-style: normal; }
+  #eco-panel small { display: block; max-width: 28rem; margin-top: 1rem; font-size: 1rem; color: rgb(255 255 255 / 0.75); }
+  #eco-panel strong { display: block; max-width: 28rem; font-size: 3rem; font-weight: 700; line-height: 1.05; letter-spacing: -0.02em; }
+}
+
+/* Flor grande del ingreso: misma entrada y flotación que en la Wiki. */
+#eco-panel img {
+  filter: drop-shadow(0 25px 25px rgb(0 0 0 / 0.15));
+  animation: eco-entrada 0.9s cubic-bezier(0.22, 1, 0.36, 1) both, eco-flotar 7s ease-in-out 0.9s infinite;
+}
+@keyframes eco-entrada {
+  0% { opacity: 0; scale: 0.5; transform: rotate(-40deg); }
+  55% { opacity: 1; scale: 1.08; transform: rotate(6deg); }
+  78% { scale: 0.98; transform: rotate(-2deg); }
+  100% { opacity: 1; scale: 1; transform: rotate(0deg); }
+}
+@keyframes eco-flotar {
+  0%, 100% { translate: 0 0; rotate: 0deg; }
+  50% { translate: 0 -10px; rotate: 4deg; }
+}
+@media (prefers-reduced-motion: reduce) { #eco-panel img { animation: none; } }
+
+/* La "manito" en todo lo que se puede accionar (igual en todos los sistemas Eco). */
+button:not(:disabled),
+[role="button"]:not([aria-disabled="true"]),
+[role="menuitem"]:not([data-disabled]),
+[role="option"]:not([aria-disabled="true"]),
+[role="tab"],
+[role="switch"]:not(:disabled),
+select:not(:disabled),
+summary,
+label[for],
+input[type="checkbox"]:not(:disabled),
+input[type="radio"]:not(:disabled),
+input[type="file"]:not(:disabled),
+input[type="submit"]:not(:disabled) { cursor: pointer; }
+
+/* Títulos de página con el mismo peso y tamaño que en los demás sistemas Eco */
+bit-header h1 { font-size: 1.875rem !important; line-height: 2.25rem !important; font-weight: 700 !important; letter-spacing: -0.025em; }
+
+/* Pie común de los sistemas Eco (lo crea branding/js/tema.js) */
+bit-layout main { display: flex; flex-direction: column; }
+bit-layout main > * { flex-shrink: 0; }
+#eco-pie { order: 1; margin: auto -2rem -2rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.5rem; background: url("../images/ministerio/patron-flores.svg") right center / auto 100% no-repeat, #1f3329; color: #fff; font-size: 0.875rem; }
+#eco-pie p { margin: 0; max-width: 40rem; }
+#eco-pie img { height: 2.25rem; box-sizing: border-box; padding: 0.45rem 0.9rem; background: #f5f3ef; border-radius: 999px; }
+
+bit-side-nav nav .tw-bg-bg-nav { background-color: var(--pagina) !important; }
+bit-layout main:focus-visible { outline: none !important; }
+
+/* Avisos y diálogos con la misma forma que SweetAlert2 en los demás sistemas Eco.
+   No se agrega ninguna librería al gestor de claves: solo se cambia la apariencia de los suyos. */
+.toast-container.toast-top-right { top: auto !important; right: auto !important; bottom: 1rem; left: 50%; transform: translateX(-50%); }
+bit-toast > div { border: 1px solid var(--nav-borde); border-radius: 1.75rem !important; background: var(--nav-fondo) !important; box-shadow: 0 12px 40px -12px rgb(0 0 0 / 0.35); padding-inline: 0.5rem; }
+bit-dialog > section, [bit-simple-dialog] > div { border-radius: 1.75rem !important; }
+bit-dialog > section { overflow: hidden; }
+[bit-simple-dialog] > div { text-align: center; padding-block: 2rem 1.5rem !important; }
+[bit-simple-dialog] > div > div:last-child { flex-direction: row !important; flex-wrap: wrap; justify-content: center; gap: 0.6rem; }
+[bit-simple-dialog] > div > div:last-child > button { width: auto !important; min-width: 6rem; }
+
+/* El fondo cuadrado del selector tapaba las esquinas del campo */
+bit-form-field .ng-select-container { background: transparent !important; }
+
+/* En el celular, los filtros van arriba de la lista en lugar de apretarla al costado */
+@media (max-width: 767px) {
+  bit-layout main div:has(> div > app-vault-filter),
+  bit-layout main div:has(> div > app-organization-vault-filter) { display: block !important; margin-inline: 0 !important; }
+  bit-layout main app-vault,
+  bit-layout main app-org-vault { display: block; padding-bottom: 2.5rem; }
+  /* La guía de primeros pasos queda ilegible en pantallas angostas */
+  bit-layout main app-onboarding { display: none !important; }
+  bit-layout main div:has(> app-vault-filter),
+  bit-layout main div:has(> app-organization-vault-filter) { width: 100% !important; max-width: none !important; flex: 0 0 auto !important; padding-inline: 0 !important; margin-bottom: 1rem; }
+  bit-layout main div:has(> div > app-vault-filter) > div,
+  bit-layout main div:has(> div > app-organization-vault-filter) > div { width: 100% !important; max-width: none !important; flex-basis: auto !important; padding-inline: 0 !important; }
+}
+
+/* Ingreso sin desplazamiento: en pantallas bajas el formulario se achica (igual en los sistemas Eco). */
+@media (max-height: 627px) { bit-landing-layout > div:first-child > * { zoom: 0.9; } }
+@media (max-height: 567px) { bit-landing-layout > div:first-child > * { zoom: 0.8; } }
+@media (max-height: 507px) { bit-landing-layout > div:first-child > * { zoom: 0.7; } }

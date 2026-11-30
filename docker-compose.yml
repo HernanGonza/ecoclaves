@@ -2,7 +2,10 @@ name: ecoclaves
 
 services:
   vaultwarden:
-    image: vaultwarden/server:latest
+    # Imagen oficial con el nombre ECOclaves en la pestaña (ver Dockerfile).
+    build:
+      context: .
+    image: ecoclaves-vaultwarden:local
     container_name: vaultwarden
     restart: unless-stopped
     env_file: .env
@@ -11,8 +14,10 @@ services:
 
       # Tema del Ministerio
       - ./branding/scss:/data/templates/scss:ro
+      - ./branding/admin:/data/templates/admin:ro
       - ./branding/fonts:/web-vault/fonts/ministerio:ro
       - ./branding/images:/web-vault/images/ministerio:ro
+      - ./branding/js:/web-vault/ministerio:ro
       - ./branding/locales/es/messages.json:/web-vault/locales/es/messages.json:ro
 
       # Favicon institucional
@@ -22,6 +27,8 @@ services:
       - ./branding/favicon/apple-touch-icon.png:/web-vault/images/apple-touch-icon.png:ro
       - ./branding/favicon/android-chrome-192x192.png:/web-vault/images/android-chrome-192x192.png:ro
       - ./branding/favicon/android-chrome-512x512.png:/web-vault/images/android-chrome-512x512.png:ro
+      - ./branding/favicon/android-chrome-192x192.png:/web-vault/images/icons/android-chrome-192x192.png:ro
+      - ./branding/favicon/android-chrome-512x512.png:/web-vault/images/icons/android-chrome-512x512.png:ro
       - ./branding/favicon/safari-pinned-tab.svg:/web-vault/images/safari-pinned-tab.svg:ro
     networks:
       - backend

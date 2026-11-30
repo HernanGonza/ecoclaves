@@ -1,6 +1,8 @@
 # vaultwarden-ministerio/.env en la VM de producción (chmod 600; no commitear).
 DOMAIN=https://ecoclaves.ecologia.misiones.gob.ar
 SIGNUPS_ALLOWED=false
+# Nombre que figura en los correos de invitación.
+INVITATION_ORG_NAME=ECOclaves
 # Hash Argon2 (nunca en texto plano): docker compose exec -it vaultwarden /vaultwarden hash
 # En el .env va entre comillas simples para que no se interpreten los "$".
 ADMIN_TOKEN=
