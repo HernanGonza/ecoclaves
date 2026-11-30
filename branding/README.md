@@ -44,7 +44,7 @@ El front de Bitwarden pinta todo con variables CSS: tríos RGB (`--color-primary
 y `.theme_dark`. Los retoques de forma (píldoras, esquinas) y el logo están al final del archivo.
 
 Reglas del archivo: es SCSS compilado por Vaultwarden (`grass`), así que un error de sintaxis hace que Vaultwarden
-ignore el archivo y muestre el tema original (avisa en `docker logs vaultwarden`). No usar `{{` (Handlebars).
+ignore el archivo y muestre el tema original (avisa en `docker logs ecoclaves-app`). No usar `{{` (Handlebars).
 
 ## Limitaciones
 
