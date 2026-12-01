@@ -1,7 +1,15 @@
 name: ecoclaves
 
+# Tope de los registros de cada contenedor (3 archivos de 10 MB): no llenan el disco del servidor.
+x-registros: &registros
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
 services:
   vaultwarden:
+    logging: *registros
     # Imagen oficial con el nombre ECOclaves en la pestaña (ver Dockerfile).
     build:
       context: .
@@ -34,6 +42,7 @@ services:
       - backend
 
   caddy:
+    logging: *registros
     image: caddy:2-alpine
     container_name: ecoclaves-caddy
     restart: unless-stopped
