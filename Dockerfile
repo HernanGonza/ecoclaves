@@ -7,6 +7,7 @@ FROM vaultwarden/server:1.37.5
 ENV DESCRIPCION="Gestor de claves del Ministerio de Ecología y Recursos Naturales Renovables de Misiones."
 RUN set -e; cd /web-vault; \
     sed -i 's/Vaultwarden Web/ECOclaves/g' index.html *.json app/main.*.js; \
+    sed -i 's#<meta name="viewport" content="width=1010"/>#<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>#' index.html; \
     sed -i 's#</head>#<script defer src="ministerio/tema.js"></script></head>#' index.html; \
     sed -i "s#<title page-title>ECOclaves</title>#&<meta name=\"description\" content=\"$DESCRIPCION\"/><meta property=\"og:title\" content=\"ECOclaves\"/><meta property=\"og:description\" content=\"$DESCRIPCION\"/><meta property=\"og:type\" content=\"website\"/>#" index.html; \
-    grep -q ECOclaves index.html; grep -q ECOclaves app/main.*.js; grep -q ministerio/tema.js index.html; grep -q 'og:description' index.html
+    grep -q ECOclaves index.html; grep -q ECOclaves app/main.*.js; grep -q ministerio/tema.js index.html; grep -q 'width=device-width' index.html; grep -q 'og:description' index.html

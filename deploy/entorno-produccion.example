@@ -1,6 +1,10 @@
 # vaultwarden-ministerio/.env en la VM de producción (chmod 600; no commitear).
 DOMAIN=https://ecoclaves.ecologia.misiones.gob.ar
-SIGNUPS_ALLOWED=false
+# Registro abierto solo para correos del Ministerio: la pantalla de ingreso muestra "Crear cuenta" y cada persona
+# arma su contraseña maestra. Sin correo configurado no se verifica que la dirección sea suya (la cuenta nueva
+# queda vacía y no ve nada de nadie). Para cerrar el registro: SIGNUPS_ALLOWED=false.
+SIGNUPS_ALLOWED=true
+SIGNUPS_DOMAINS_WHITELIST=ecologia.misiones.gob.ar
 # Sin correo configurado, quien conozca un correo invitado puede registrarse. Dejar en false;
 # para sumar a alguien, habilitar e invitar solo cuando vaya a registrarse en el momento.
 INVITATIONS_ALLOWED=false

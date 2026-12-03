@@ -90,6 +90,7 @@ function ponerNombre() {
     const ruta = join(WEB, f);
     const texto = readFileSync(ruta, 'utf8')
       .replaceAll('Vaultwarden Web', 'ECOclaves')
+      .replace('<meta name="viewport" content="width=1010"/>', '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>')
       .replace('</head>', f === 'index.html' ? '<script defer src="ministerio/tema.js"></script></head>' : '</head>');
     writeFileSync(ruta, texto);
   }
